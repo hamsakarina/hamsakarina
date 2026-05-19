@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamsa Karina — Guías Digitales para Mujeres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --dark-gold: #A07830;
+    --deep: #2C1A0E;
+    --cream: #FDF8EE;
+    --beige: #F5EDD8;
+    --light-gold: #F0E0B0;
+    --mid: #6B4C2A;
+    --text: #1A0E05;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(44,26,14,0.96);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.05em; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--light-gold);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex; align-items: center;
+    padding: 80px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 28px,
+      rgba(201,168,76,0.03) 28px, rgba(201,168,76,0.03) 29px
+    );
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    position: relative; z-index: 2;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700; line-height: 1.1;
+    color: #fff; margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 16px; line-height: 1.7;
+    color: var(--light-gold); margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold); color: var(--deep);
+    padding: 14px 32px; border-radius: 4px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: #e0b85a; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    padding: 14px 32px; border-radius: 4px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; border: 1px solid rgba(201,168,76,0.5);
+    cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+  /* ── VIDEO SECTION ───────────────────────────────────── */
+  .video-section {
+    background: var(--deep);
+    display: flex; align-items: center; justify-content: center;
+    padding-bottom: 80px;
+    position: relative; z-index: 2;
+  }
+  .video-wrapper {
+    position: relative; width: 100%; max-width: 560px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    background: #000;
+  }
+  .video-wrapper video {
+    width: 100%; display: block;
+    aspect-ratio: 9/16; object-fit: cover;
+  }
+  .video-placeholder {
+    aspect-ratio: 9/16;
+    background: linear-gradient(135deg, rgba(44,26,14,0.9), rgba(201,168,76,0.1));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+    cursor: pointer;
+  }
+  .play-btn {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--gold); display: flex;
+    align-items: center; justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .play-btn:hover { transform: scale(1.08); background: #e0b85a; }
+  .play-btn svg { width: 28px; height: 28px; fill: var(--deep); margin-left: 4px; }
+  .video-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--light-gold); font-style: italic;
+  }
+  .video-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--gold); color: var(--deep);
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── ABOUT / STATS ───────────────────────────────────── */
+  .about {
+    background: var(--beige);
+    padding: 100px 5%;
+  }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; color: var(--dark-gold);
+    text-transform: uppercase; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--deep); margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--dark-gold); }
+  .about-text {
+    font-size: 15px; line-height: 1.8;
+    color: var(--mid); margin-bottom: 32px;
+  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-card {
+    background: white;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; padding: 24px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--mid); margin-top: 6px; }
+
+  /* ── PRODUCTS ─────────────────────────────────────────── */
+  .products {
+    background: var(--cream);
+    padding: 100px 5%;
+  }
+  .products-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: white;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(44,26,14,0.12);
+  }
+  .product-card.featured {
+    border: 2px solid var(--gold);
+  }
+  .product-badge {
+    background: var(--gold); color: var(--deep);
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 2px;
+    text-transform: uppercase; display: inline-block;
+    margin-bottom: 12px;
+  }
+  .product-cover {
+    height: 180px; background: var(--deep);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .product-cover-pattern {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 18px,
+      rgba(201,168,76,0.05) 18px, rgba(201,168,76,0.05) 19px
+    );
+  }
+  .product-cover-text {
+    position: relative; z-index: 2;
+    text-align: center; padding: 20px;
+  }
+  .product-cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--gold); line-height: 1.2;
+  }
+  .product-cover-sub {
+    font-size: 11px; color: var(--light-gold);
+    margin-top: 6px; letter-spacing: 0.1em;
+  }
+  .product-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .product-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--deep); margin-bottom: 8px; line-height: 1.2;
+  }
+  .product-desc {
+    font-size: 13px; color: var(--mid);
+    line-height: 1.65; margin-bottom: 16px; flex: 1;
+  }
+  .product-includes {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px;
+  }
+  .product-tag {
+    font-size: 10px; color: var(--dark-gold);
+    background: rgba(201,168,76,0.1);
+    padding: 3px 10px; border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .product-footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price-block { display: flex; flex-direction: column; }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 700; color: #1A0A02;
+    line-height: 1;
+  }
+  .product-installment {
+    font-size: 11px; color: #4A2E10; margin-top: 3px; font-weight: 500;
+  }
+  .btn-buy {
+    background: var(--deep); color: var(--gold);
+    padding: 12px 22px; border-radius: 4px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+    border: none; cursor: pointer;
+    transition: background 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-buy:hover { background: var(--gold); color: var(--deep); }
+  .btn-buy.gold-btn {
+    background: var(--gold); color: var(--deep);
+  }
+  .btn-buy.gold-btn:hover { background: #e0b85a; }
+
+  /* ── FINANCING MODAL ─────────────────────────────────── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 12px;
+    max-width: 480px; width: 100%; overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  .modal-header {
+    background: var(--deep); padding: 24px 28px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .modal-header-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--gold); font-weight: 700;
+  }
+  .modal-header-text p {
+    font-size: 13px; color: var(--light-gold); margin-top: 4px;
+  }
+  .modal-close {
+    background: none; border: none; color: var(--light-gold);
+    font-size: 24px; cursor: pointer; line-height: 1;
+    padding: 0; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-body { padding: 28px; }
+  .modal-product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; color: var(--deep);
+    margin-bottom: 4px;
+  }
+  .modal-product-total {
+    font-size: 13px; color: var(--mid); margin-bottom: 24px;
+  }
+  .financing-label {
+    font-size: 12px; font-weight: 500; color: var(--mid);
+    letter-spacing: 0.05em; margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .financing-options { display: flex; flex-direction: column; gap: 10px; }
+  .financing-option {
+    border: 1.5px solid rgba(201,168,76,0.25);
+    border-radius: 8px; padding: 16px 18px;
+    cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .financing-option:hover { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+  .financing-option.selected {
+    border-color: var(--gold); background: rgba(201,168,76,0.08);
+  }
+  .financing-option-left { display: flex; align-items: center; gap: 14px; }
+  .financing-radio {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: border-color 0.2s;
+  }
+  .financing-option.selected .financing-radio {
+    border-color: var(--gold);
+  }
+  .financing-radio-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .financing-option.selected .financing-radio-dot { opacity: 1; }
+  .financing-option-label { font-size: 14px; color: var(--deep); font-weight: 500; }
+  .financing-option-sub { font-size: 12px; color: var(--mid); margin-top: 2px; }
+  .financing-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 700; color: #7A5010;
+  }
+  .financing-price-sub { font-size: 11px; color: var(--mid); text-align: right; margin-top: 2px; }
+  .modal-footer { padding: 0 28px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .btn-modal-pay {
+    background: var(--gold); color: var(--deep);
+    padding: 16px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.05em;
+    border: none; cursor: pointer; width: 100%;
+    transition: background 0.2s;
+  }
+  .btn-modal-pay:hover { background: #e0b85a; }
+  .modal-note {
+    font-size: 11px; color: var(--mid); text-align: center; line-height: 1.5;
+  }
+  .modal-note span { color: var(--dark-gold); }
+
+  /* ── TESTIMONIALS ─────────────────────────────────────── */
+  .testimonials {
+    background: var(--deep); padding: 100px 5%;
+  }
+  .testimonials-inner { max-width: 1100px; margin: 0 auto; }
+  .testimonials .section-title { color: white; }
+  .testimonials .section-eyebrow { color: var(--gold); }
+  .testimonials .section-eyebrow::before { background: var(--gold); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px; padding: 28px;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; font-style: italic;
+    color: var(--light-gold); line-height: 1.6; margin-bottom: 20px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .testimonial-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--gold); font-weight: 700;
+  }
+  .testimonial-name { font-size: 13px; color: white; font-weight: 500; }
+  .testimonial-location { font-size: 11px; color: rgba(240,224,176,0.5); margin-top: 2px; }
+
+  /* ── FAQ ──────────────────────────────────────────────── */
+  .faq { background: var(--beige); padding: 100px 5%; }
+  .faq-inner { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 24px 0; cursor: pointer;
+  }
+  .faq-question {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 15px; font-weight: 500; color: var(--deep);
+  }
+  .faq-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--gold); flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    font-size: 14px; color: var(--mid); line-height: 1.7;
+    margin-top: 14px; display: none;
+  }
+  .faq-item.open .faq-answer { display: block; }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  footer {
+    background: var(--deep); padding: 60px 5% 40px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 700; color: var(--gold);
+  }
+  .footer-tagline { font-size: 12px; color: var(--light-gold); margin-top: 4px; }
+  .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 13px; color: var(--light-gold);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1100px; margin: 28px auto 0;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(240,224,176,0.4); }
+  .footer-social { display: flex; gap: 16px; }
+  .footer-social a {
+    font-size: 12px; color: var(--gold);
+    text-decoration: none; letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .nav-links { display: none; }
+    .video-wrapper { max-width: 100%; }
+  }
+
+
+
+  /* ── SKOOL COURSE CARD ───────────────────────────────── */
+  .product-card.skool-card {
+    border: 2px solid #C9A84C;
+    background: linear-gradient(160deg, #0A1628 0%, #162040 100%);
+    position: relative; overflow: hidden;
+  }
+  .product-card.skool-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 20px,
+      rgba(201,168,76,0.04) 20px, rgba(201,168,76,0.04) 21px
+    );
+    pointer-events: none;
+  }
+  .product-card.skool-card .product-title { color: #fff; }
+  .product-card.skool-card .product-desc { color: rgba(255,255,255,0.75); }
+  .product-card.skool-card .product-footer { border-top-color: rgba(201,168,76,0.2); }
+  .product-card.skool-card .product-price { color: #E8C05A; }
+  .product-card.skool-card .product-installment { color: rgba(240,224,176,0.7); font-weight:500; }
+  .skool-badge-strip {
+    background: linear-gradient(90deg, #C9A84C, #E8C05A);
+    color: #0A1628; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-align: center;
+    padding: 8px; text-transform: uppercase;
+  }
+
+
+  /* ── DOWNLOAD PAGE ───────────────────────────────────── */
+  .download-card {
+    background: white;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .download-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--deep); margin: 0 0 4px;
+  }
+  .download-card-price {
+    font-size: 12px; color: var(--mid);
+  }
+  .btn-download {
+    background: var(--gold); color: var(--deep);
+    padding: 12px 24px; border-radius: 4px;
+    font-size: 13px; font-weight: 600;
+    border: none; cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+  }
+  .btn-download:hover { background: #e0b85a; }
+
+  /* ── BUNDLE ──────────────────────────────────────────── */
+  .bundle-section {
+    background: var(--deep);
+    padding: 80px 5%;
+  }
+  .bundle-inner { max-width: 900px; margin: 0 auto; }
+  .bundle-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(44,26,14,0.6) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 16px; overflow: hidden;
+    position: relative;
+  }
+  .bundle-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 20px,
+      rgba(201,168,76,0.02) 20px, rgba(201,168,76,0.02) 21px
+    );
+  }
+  .bundle-top {
+    padding: 48px 48px 36px;
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: start;
+  }
+  .bundle-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--deep);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    padding: 6px 16px; border-radius: 2px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .bundle-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; color: white; line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .bundle-title em { font-style: italic; color: var(--gold); }
+  .bundle-desc {
+    font-size: 15px; color: rgba(255,255,255,0.88);
+    line-height: 1.7; max-width: 520px;
+  }
+  .bundle-price-block { text-align: right; min-width: 160px; }
+  .bundle-original {
+    font-size: 14px; color: rgba(240,224,176,0.75);
+    text-decoration: line-through; margin-bottom: 4px;
+  }
+  .bundle-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 700; color: #E8C05A;
+    line-height: 1;
+  }
+  .bundle-price-note { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 4px; }
+  .bundle-discount {
+    display: inline-block; background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 13px; font-weight: 600;
+    padding: 4px 14px; border-radius: 20px; margin-top: 10px;
+  }
+  .bundle-guides {
+    padding: 0 48px 36px;
+    position: relative; z-index: 2;
+  }
+  .bundle-guides-label {
+    font-size: 11px; letter-spacing: 0.12em; color: rgba(240,224,176,0.85);
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .bundle-guides-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px; margin-bottom: 32px;
+  }
+  .bundle-guide-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.4;
+  }
+  .bundle-guide-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .bundle-guide-price {
+    font-size: 11px; color: rgba(240,224,176,0.65);
+    margin-left: auto; white-space: nowrap;
+    text-decoration: line-through;
+  }
+  .bundle-cta {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-bundle {
+    background: var(--gold); color: var(--deep);
+    padding: 20px 48px; border-radius: 6px;
+    font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-bundle:hover { background: #e0b85a; transform: translateY(-2px); }
+  .bundle-cta-note {
+    font-size: 12px; color: rgba(255,255,255,0.75); line-height: 1.6;
+  }
+  @media (max-width: 680px) {
+    .bundle-top { grid-template-columns: 1fr; gap: 24px; }
+    .bundle-price-block { text-align: left; }
+    .bundle-top, .bundle-guides { padding: 28px 24px; }
+  }
+
+  /* ── TERMS ───────────────────────────────────────────── */
+  .terms {
+    background: var(--deep); padding: 80px 5%;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .terms-inner { max-width: 860px; margin: 0 auto; }
+  .terms-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .terms-sub {
+    font-size: 12px; color: rgba(240,224,176,0.4);
+    letter-spacing: 0.05em; margin-bottom: 36px;
+    text-transform: uppercase;
+  }
+  .terms-section { margin-bottom: 28px; }
+  .terms-section-title {
+    font-size: 13px; font-weight: 500; color: var(--gold);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+  }
+  .terms-section-title::before {
+    content: ''; width: 20px; height: 1px; background: var(--gold);
+  }
+  .terms-text {
+    font-size: 13px; color: rgba(240,224,176,0.6);
+    line-height: 1.75; margin-bottom: 10px;
+  }
+  .terms-list {
+    list-style: none; padding: 0; margin: 0 0 10px 0;
+  }
+  .terms-list li {
+    font-size: 13px; color: rgba(240,224,176,0.6);
+    line-height: 1.75; padding: 6px 0 6px 18px;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+  }
+  .terms-list li::before {
+    content: '◆'; position: absolute; left: 0;
+    color: var(--gold); font-size: 8px; top: 10px;
+  }
+  .terms-list li:last-child { border-bottom: none; }
+  .terms-highlight {
+    color: rgba(240,224,176,0.85); font-weight: 500;
+  }
+  .terms-divider {
+    height: 1px; background: rgba(201,168,76,0.12);
+    margin: 28px 0;
+  }
+  .terms-accept {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px; padding: 20px 24px; margin-top: 28px;
+  }
+  .terms-accept p {
+    font-size: 12px; color: rgba(240,224,176,0.5);
+    line-height: 1.7; margin: 0;
+  }
+  .terms-accept span { color: var(--gold); }
+
+</style>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Hamsa Karina</a>
+  <div class="nav-links">
+    <a href="#guias">Guías</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#faq">FAQ</a>
+    <a href="#bundle">Bundle</a>
+    <a href="#terminos">Términos</a>
+  </div>
+  <a href="#guias" class="btn-gold" style="font-size:12px;padding:10px 22px;">Ver guías →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">Hamsa Karina · Guías Digitales</p>
+      <h1>Construye tu<br><em>libertad financiera</em><br>desde hoy.</h1>
+      <p class="hero-sub">Guías prácticas sobre finanzas, emprendimiento e independencia económica para mujeres que están listas para tomar el control de su dinero y su vida.</p>
+      <div class="hero-ctas">
+        <a href="#guias" class="btn-gold">Ver todas las guías</a>
+        <a href="#video" class="btn-outline">▶ Mi mensaje para ti</a>
+      </div>
+    </div>
+    <div id="video" class="video-section" style="background:transparent;padding:0;">
+      <div class="video-wrapper">
+        <div class="video-badge">VIDEO DE BIENVENIDA</div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:linear-gradient(160deg,#2C1A0E 0%,#1A0E05 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px;">
+          <!-- Thumbnail preview -->
+          <img
+            src="https://i.ytimg.com/vi/VxGiV9TSsLI/hqdefault.jpg"
+            alt="Video de bienvenida Hamsa Karina"
+            style="width:100%;max-width:280px;border-radius:8px;border:1px solid rgba(201,168,76,0.3);object-fit:cover;"
+            onerror="this.style.display='none'"
+          />
+          <div style="text-align:center;">
+            <p style="font-family:Cormorant Garamond,serif;font-size:20px;color:#F0E0B0;font-style:italic;margin-bottom:6px;">Mi mensaje para ti</p>
+            <p style="font-size:12px;color:rgba(240,224,176,0.55);margin-bottom:20px;">Toca para ver el video completo</p>
+            <a href="https://youtube.com/shorts/VxGiV9TSsLI" target="_blank"
+              style="display:inline-flex;align-items:center;gap:10px;background:#C9A84C;color:#2C1A0E;padding:14px 28px;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s;"
+              onmouseover="this.style.background='#e0b85a'"
+              onmouseout="this.style.background='#C9A84C'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#2C1A0E"><polygon points="5,3 19,12 5,21"/></svg>
+              Ver video de bienvenida
+            </a>
+          </div>
+          <p style="font-size:11px;color:rgba(240,224,176,0.35);text-align:center;">Se abre en YouTube</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="about" id="sobre-mi">
+  <div class="about-inner">
+    <div>
+      <p class="section-eyebrow">Mi historia</p>
+      <h2 class="section-title">Yo también<br><em>empecé desde cero.</em></h2>
+      <p class="about-text">Hubo un tiempo en que dependía económicamente de alguien, trabajaba sin parar y el dinero nunca alcanzaba. No sabía que existía una salida. Hasta que decidí que esa no podía ser mi historia para siempre.</p>
+      <p class="about-text">Hoy genero mis propios ingresos, tengo inversiones activas, trabajo desde casa y construí un negocio digital desde cero. No porque tuve suerte — porque aprendí lo que nadie me enseñó.</p>
+      <p class="about-text">Estas guías son todo lo que me hubiera cambiado la vida si lo hubiera tenido antes. Están escritas para ti.</p>
+      <a href="#guias" class="btn-gold" style="margin-top:8px;">Ver las guías →</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Guías digitales disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">🌎</div>
+        <div class="stat-label">Disponible en todos los países</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Acceso de por vida al comprar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Opciones de pago en cuotas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="guias">
+  <div class="products-inner">
+    <div class="section-header">
+      <p class="section-eyebrow" style="justify-content:center;">Catálogo completo</p>
+      <h2 class="section-title">Elige tu guía,<br><em>empieza hoy.</em></h2>
+      <p style="font-size:15px;color:var(--mid);margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;">Descarga inmediata en cualquier país. Paga completo o en cuotas de 2, 3 o 4 pagos.</p>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE -->
+<section class="bundle-section" id="bundle" style="background:var(--cream);padding:0 5% 100px;">
+  <div class="bundle-inner">
+    <div class="section-header" style="margin-bottom:40px;">
+      <p class="section-eyebrow" style="justify-content:center;color:var(--dark-gold);">⭐ Oferta especial</p>
+      <h2 class="section-title" style="color:var(--deep);text-align:center;">El catálogo <em>completo.</em></h2>
+    </div>
+    <div class="bundle-card" style="box-shadow:0 40px 100px rgba(44,26,14,0.25);">
+      <div class="bundle-top">
+        <div>
+          <div class="bundle-badge">⭐ Bundle Completo · 40% OFF</div>
+          <h3 class="bundle-title">Todas las guías.<br><em>Un solo precio.</em></h3>
+          <p class="bundle-desc">Las 11 guías de Hamsa Karina en un solo bundle — finanzas, emprendimiento, ventas, bienestar, crecimiento personal e ingresos digitales. Todo lo que necesitas para construir tu independencia.</p>
+        </div>
+        <div class="bundle-price-block">
+          <p class="bundle-original">Valor total $345</p>
+          <div class="bundle-price">$300</div>
+          <p class="bundle-price-note">pago único · descarga inmediata</p>
+          <div class="bundle-discount">Ahorras $45</div>
+        </div>
+      </div>
+
+      <div class="bundle-guides">
+        <p class="bundle-guides-label">Incluye las 11 guías</p>
+        <div class="bundle-guides-grid" id="bundle-guides-list"></div>
+        <div class="bundle-cta">
+          <button class="btn-bundle" onclick="openBundleModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Quiero el bundle completo
+          </button>
+          <p class="bundle-cta-note">Paga en 2, 3 o 4 cuotas<br>Acceso inmediato · Todos los países</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonios">
+  <div class="testimonials-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">Lo que dicen</p>
+      <h2 class="section-title" style="color:white;">Mujeres que ya<br><em>dieron el paso.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"La guía de Invierte por Primera Vez me explicó todo lo que llevo años buscando. Clarísima, práctica y sin tecnicismos."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ML</div>
+          <div>
+            <p class="testimonial-name">María L.</p>
+            <p class="testimonial-location">Colombia</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Después de leer la guía de Trabaja desde Casa, encontré mi primer cliente como asistente virtual en menos de 2 semanas."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SR</div>
+          <div>
+            <p class="testimonial-name">Sofía R.</p>
+            <p class="testimonial-location">México</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Vender sin Vender cambió completamente cómo hablo de mis productos. Mis ventas subieron el primer mes de aplicarlo."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AC</div>
+          <div>
+            <p class="testimonial-name">Ana C.</p>
+            <p class="testimonial-location">Argentina</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Llevaba meses buscando una guía de finanzas que hablara en mi idioma y desde mi realidad. La de Independencia Financiera lo tiene todo. La releo cada mes."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">VP</div>
+          <div>
+            <p class="testimonial-name">Valentina P.</p>
+            <p class="testimonial-location">Venezuela</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"La guía de Mujer de Alto Valor me hizo llorar. Nunca nadie me había dicho tan directo lo que merezco y lo que no debo tolerar. Cambió mi perspectiva completamente."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">DR</div>
+          <div>
+            <p class="testimonial-name">Diana R.</p>
+            <p class="testimonial-location">Perú</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Compré el bundle completo y fue la mejor inversión del año. En un fin de semana leí 4 guías y ya estoy aplicando los cambios. El contenido es de un nivel altísimo."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LS</div>
+          <div>
+            <p class="testimonial-name">Luisa S.</p>
+            <p class="testimonial-location">España</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"El Sistema de Contenido con IA me ahorró horas de trabajo cada semana. Ahora produzco más contenido en menos tiempo y con mejor calidad. Increíble guía."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KM</div>
+          <div>
+            <p class="testimonial-name">Karla M.</p>
+            <p class="testimonial-location">México</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Empecé con la guía de Emprende 2026 sin tener ni idea de negocios. Hoy tengo mi primera tienda digital activa. Hamsa Karina explica todo de una forma que cualquiera entiende."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">NF</div>
+          <div>
+            <p class="testimonial-name">Natalia F.</p>
+            <p class="testimonial-location">Chile</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Lo que más me gustó es que no vende humo. Todo lo que está en las guías es aplicable desde el primer día. Ya generé mis primeros $300 aplicando lo de Ingresos sin Mostrar tu Cara."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MB</div>
+          <div>
+            <p class="testimonial-name">Marcela B.</p>
+            <p class="testimonial-location">Uruguay</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="section-header" style="margin-bottom:40px;">
+      <p class="section-eyebrow" style="justify-content:center;">Preguntas frecuentes</p>
+      <h2 class="section-title" style="text-align:center;">Todo lo que<br><em>necesitas saber.</em></h2>
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+
+
+
+<!-- TERMS & CONDITIONS -->
+<section class="terms" id="terminos">
+  <div class="terms-inner">
+    <h2 class="terms-title">Términos y Condiciones</h2>
+    <p class="terms-sub">Política de Reembolso · Propiedad Intelectual · Descargo de Responsabilidad</p>
+
+    <div class="terms-section">
+      <p class="terms-section-title">1. Productos Digitales — Venta Final</p>
+      <p class="terms-text">Debido a la naturaleza intangible e irrevocable de los bienes digitales, todas las ventas de productos electrónicos (incluyendo libros electrónicos y guías descargables) son definitivas.</p>
+      <ul class="terms-list">
+        <li><span class="terms-highlight">Sin Reembolsos:</span> Una vez completada la compra y entregado o accedido al enlace de descarga, no se emitirán reembolsos, cambios ni cancelaciones bajo ninguna circunstancia.</li>
+        <li><span class="terms-highlight">Acceso:</span> Tras realizar el pago con éxito, recibirás un correo electrónico con las instrucciones para descargar tu producto digital. Por favor, asegúrate de ingresar tu correo electrónico correctamente al momento del pago.</li>
+      </ul>
+    </div>
+
+    <div class="terms-divider"></div>
+
+    <div class="terms-section">
+      <p class="terms-section-title">2. Propiedad Intelectual</p>
+      <p class="terms-text">Todo el contenido incluido en nuestros productos digitales (textos, gráficos, logotipos y estrategias) es propiedad de Hamsa Karina y está protegido por las leyes internacionales de derechos de autor.</p>
+      <ul class="terms-list">
+        <li><span class="terms-highlight">Uso Personal Únicamente:</span> Tu compra te otorga una licencia de usuario único para uso personal y no comercial.</li>
+        <li><span class="terms-highlight">Acciones Prohibidas:</span> No podrás redistribuir, revender, compartir, arrendar ni modificar los archivos digitales ni ninguna parte de su contenido. El intercambio o distribución no autorizada resultará en la terminación inmediata del acceso y posibles acciones legales.</li>
+      </ul>
+    </div>
+
+    <div class="terms-divider"></div>
+
+    <div class="terms-section">
+      <p class="terms-section-title">3. Descargo de Responsabilidad de Ganancias</p>
+      <p class="terms-text">Aunque nuestras guías se basan en estrategias probadas, Hamsa Karina no garantiza ningún resultado financiero específico. El éxito de cualquier guía depende del esfuerzo y la práctica individual de cada una de las personas.</p>
+    </div>
+
+    <div class="terms-divider"></div>
+
+    <div class="terms-section">
+      <p class="terms-section-title">4. Aceptación de los Términos</p>
+      <p class="terms-text">Al completar tu compra, reconoces que has leído, comprendido y aceptado esta Política de No Reembolso y los Términos y Condiciones completos detallados anteriormente.</p>
+    </div>
+
+    <div class="terms-accept">
+      <p>¿Tienes alguna pregunta antes de comprar? Escríbenos directamente a través de Instagram <span>@hamsakarina</span> — con gusto te ayudamos antes de que realices tu compra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Hamsa Karina</div>
+      <div class="footer-tagline">Finanzas · Emprendimiento · Libertad</div>
+    </div>
+    <div class="footer-links">
+      <a href="#guias">Guías</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#bundle">Bundle</a>
+    <a href="#terminos">Términos</a>
+      <a href="https://instagram.com/hamsakarina" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Hamsa Karina · Todos los derechos reservados</p>
+    <div class="footer-social">
+      <a href="https://instagram.com/hamsakarina" target="_blank">@hamsakarina</a>
+      <a href="https://stan.store/hamsakarina" target="_blank">Stan.store</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FINANCING MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-text">
+        <h3>Elige cómo pagar</h3>
+        <p>Pago seguro · Descarga inmediata</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-product-name" id="modal-product-name">Nombre de la guía</p>
+      <p class="modal-product-total" id="modal-product-total">Precio total: $27</p>
+      <p class="financing-label">Selecciona tu plan de pago</p>
+      <div class="financing-options" id="financing-options"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-pay" id="btn-pay" onclick="processPay()">
+        Pagar ahora →
+      </button>
+      <p class="modal-note">
+        Pago procesado por <span>Stripe</span> · SSL seguro · 
+        Acepta tarjetas de todo el mundo, Apple Pay y Google Pay
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+const STAN_BASE = 'https://stan.store/hamsakarina';
+const STRIPE_KEY = 'pk_live_51OIt1qKO5awHtNwI2iINvjDNnb3gE3G9UHgTrfU1IFNuDR96Cf8tF7xlDwlozDeFGmCnuAfqHCRMxG45887A4lvw00DlR2y9RV';
+let stripe;
+try { stripe = Stripe(STRIPE_KEY); } catch(e) { console.log('Stripe loading...'); }
+const BUNDLE_ORIGINAL = 297;
+const BUNDLE_PRICE = 199;
+
+const products = [
+  {
+    id: 0,
+    title: 'Curso Completo de Marketing Digital',
+    desc: 'El programa completo para dominar el marketing digital en 2026 — estrategia, contenido, redes sociales, embudos de venta y monetización. Acceso a comunidad privada en Skool.',
+    price: 499,
+    tags: ['Marketing Digital', 'Skool', 'Comunidad privada', 'Programa completo'],
+    featured: true,
+    badge: '⭐ CURSO PREMIUM',
+    cover: '#0A1628',
+    stanLink: 'https://buy.stripe.com/28E14ogs612y0gRbTM7Zu06'
+  },
+  {
+    id: 1,
+    title: 'Mujer de Alto Valor',
+    desc: 'Mentalidad, autoestima y estilo de vida para la mujer que decide vivir en sus propios términos. 12 capítulos + plan de 30 días.',
+    price: 27,
+    tags: ['Mentalidad', 'Autoestima', 'Estilo de vida'],
+    featured: false,
+    badge: null,
+    cover: '#3D2010',
+    stanLink: 'https://hamsakarina.gumroad.com/l/xynagt'
+  },
+  {
+    id: 2,
+    title: 'Emprende 2026',
+    desc: 'Todo lo que necesitas para lanzar tu negocio digital desde cero. Modelos de negocio, marketing, ventas y plan de 90 días.',
+    price: 27,
+    tags: ['Negocio digital', 'Marketing', 'Ventas'],
+    featured: false,
+    badge: null,
+    cover: '#2A1A08',
+    stanLink: 'https://hamsakarina.gumroad.com/l/uqfwqd'
+  },
+  {
+    id: 3,
+    title: 'Cierres Exitosos Elite',
+    desc: 'El sistema probado para vender más y cerrar mejor. 12 técnicas de cierre + manejo de las 10 objeciones más comunes.',
+    price: 47,
+    tags: ['Ventas', 'Cierres', 'Objeciones'],
+    featured: false,
+    badge: null,
+    cover: '#1E1206',
+    stanLink: 'https://hamsakarina.gumroad.com/l/vhikls'
+  },
+  {
+    id: 4,
+    title: 'Invierte por Primera Vez 2026',
+    desc: 'ETFs, IUL, Anualidades y más — explicado desde cero. Comparativa honesta de opciones y plan de acción paso a paso.',
+    price: 27,
+    tags: ['Inversión', 'Finanzas', 'ETFs'],
+    featured: false,
+    badge: null,
+    cover: '#2C1A0E',
+    stanLink: 'https://hamsakarina.gumroad.com/l/muwovn'
+  },
+  {
+    id: 5,
+    title: 'Ingresos sin Mostrar tu Cara',
+    desc: 'Cómo generar dinero en internet sin aparecer en cámara. 5 modelos de negocio faceless + herramientas de IA.',
+    price: 27,
+    tags: ['Faceless', 'IA', 'Ingresos pasivos'],
+    featured: false,
+    badge: null,
+    cover: '#1A0E05',
+    stanLink: 'https://hamsakarina.gumroad.com/l/lsopj'
+  },
+  {
+    id: 6,
+    title: 'Vender sin Vender 2026',
+    desc: 'Cómo hacer que tu audiencia compre sin sentir que les estás vendiendo. Sistema de ventas orgánico + calendario de contenido.',
+    price: 27,
+    tags: ['Marketing', 'Contenido', 'Ventas orgánicas'],
+    featured: false,
+    badge: null,
+    cover: '#251508',
+    stanLink: 'https://hamsakarina.gumroad.com/l/lkwhir'
+  },
+  {
+    id: 7,
+    title: 'Trabaja desde Casa 2026',
+    desc: '30+ formas reales de generar ingresos desde casa. Digital, servicios y oficios — con cuánto puedes ganar y cómo empezar.',
+    price: 49,
+    tags: ['Trabajo remoto', '30 opciones', '+ Bonus incluido'],
+    featured: false,
+    badge: '+ BONUS INCLUIDO',
+    cover: '#2C1A0E',
+    stanLink: 'https://hamsakarina.gumroad.com/l/ssnbbh'
+  },
+  {
+    id: 8,
+    title: 'Sistema de Contenido con IA',
+    desc: 'HeyGen, Claude, ChatGPT, CapCut y ManyChat — el sistema completo para producir contenido sin agotarte. Prompts listos.',
+    price: 37,
+    tags: ['IA', 'HeyGen', 'ManyChat', 'Automatización'],
+    featured: false,
+    badge: null,
+    cover: '#1E1206',
+    stanLink: 'https://hamsakarina.gumroad.com/l/jziobe'
+  },
+  {
+    id: 9,
+    title: 'Independencia Financiera para Mujeres',
+    desc: 'La guía más completa del catálogo. Mentalidad + dinero + negocio para construir libertad financiera real en todas las etapas.',
+    price: 47,
+    tags: ['Finanzas', 'Mentalidad', 'Negocio', 'Plan 90 días'],
+    featured: true,
+    badge: 'MÁS COMPLETA',
+    cover: '#2C1A0E',
+    stanLink: 'https://hamsakarina.gumroad.com/l/mlmnyb'
+  },
+  {
+    id: 10,
+    title: 'Bienestar y Salud para la Mujer Moderna',
+    desc: 'Salud física, nutrición sin obsesión, hormonas, sueño, estrés y salud mental — todo lo que necesitas para vivir bien sin rutinas imposibles.',
+    price: 15,
+    tags: ['Salud', 'Nutrición', 'Hormonas', 'Plan 30 días'],
+    featured: false,
+    badge: 'NUEVA',
+    cover: '#1A2C1A',
+    stanLink: 'https://hamsakarina.gumroad.com/l/kenpg'
+  },
+  {
+    id: 11,
+    title: 'Energía y Crecimiento Personal',
+    desc: 'De la fatiga a la claridad — los 4 tipos de energía, rutinas de alto impacto, mentalidad de crecimiento y plan de 90 días para tu mejor versión.',
+    price: 15,
+    tags: ['Energía', 'Mentalidad', 'Hábitos', 'Plan 90 días'],
+    featured: false,
+    badge: 'NUEVA',
+    cover: '#1A1A2C',
+    stanLink: 'https://buy.stripe.com/3cIfZi8ZE4eKfbL1f87Zu0i'
+  }
+];
+
+const faqs = [
+  { q: '¿Cómo recibo mi guía después de pagar?', a: 'Inmediatamente después del pago recibes un email con el link de descarga directa. Si pagas en cuotas, la descarga se activa con el primer pago.' },
+  { q: '¿Puedo comprar desde cualquier país?', a: 'Sí. El pago se procesa con Stripe que acepta tarjetas de crédito y débito de cualquier país, Apple Pay, Google Pay y más. No hay restricciones geográficas.' },
+  { q: '¿Cómo funciona el pago en cuotas?', a: 'Eliges pagar en 2, 3 o 4 cuotas. El primer pago se cobra hoy y el resto se cobra automáticamente cada 30 días. Las cuotas no tienen interés adicional.' },
+  { q: '¿Las guías tienen fecha de vencimiento?', a: 'No. Una vez que compras, la guía es tuya de por vida. Puedes descargarla cuantas veces quieras.' },
+  { q: '¿En qué formato están las guías?', a: 'Todas las guías son archivos PDF de alta calidad. Se pueden leer en cualquier dispositivo — celular, tablet o computadora.' },
+  { q: '¿Tienen garantía de devolución?', a: 'Dada la naturaleza digital de los productos (acceso inmediato al descargar), no se ofrecen devoluciones. Si tienes una duda antes de comprar, escríbeme en Instagram @hamsakarina.' },
+];
+
+function getInstallments(price) {
+  return [
+    { label: 'Pago completo', sub: 'Un solo pago hoy', cuotas: 1, perCuota: price, badge: 'Ahorra más' },
+    { label: '2 cuotas', sub: 'Hoy y en 30 días', cuotas: 2, perCuota: (price / 2).toFixed(2), badge: null },
+    { label: '3 cuotas', sub: 'Hoy y 2 pagos más', cuotas: 3, perCuota: (price / 3).toFixed(2), badge: null },
+    { label: '4 cuotas', sub: 'Hoy y 3 pagos más', cuotas: 4, perCuota: (price / 4).toFixed(2), badge: null },
+  ];
+}
+
+let currentProduct = null;
+let selectedInstallment = 0;
+
+function openModal(productId) {
+  currentProduct = products.find(p => p.id === productId);
+  selectedInstallment = 0;
+  document.getElementById('modal-product-name').textContent = currentProduct.title;
+  document.getElementById('modal-product-total').textContent = `Precio total: $${currentProduct.price} USD`;
+  const opts = getInstallments(currentProduct.price);
+  const container = document.getElementById('financing-options');
+  container.innerHTML = opts.map((o, i) => `
+    <div class="financing-option ${i===0?'selected':''}" onclick="selectInstallment(${i})">
+      <div class="financing-option-left">
+        <div class="financing-radio">
+          <div class="financing-radio-dot"></div>
+        </div>
+        <div>
+          <div class="financing-option-label">${o.label} ${o.badge ? `<span style="font-size:10px;background:rgba(201,168,76,0.15);color:#A07830;padding:2px 8px;border-radius:10px;margin-left:6px;">${o.badge}</span>` : ''}</div>
+          <div class="financing-option-sub">${o.sub}</div>
+        </div>
+      </div>
+      <div>
+        <div class="financing-price">$${o.perCuota}</div>
+        <div class="financing-price-sub">${o.cuotas > 1 ? 'por cuota' : 'total'}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function selectInstallment(i) {
+  selectedInstallment = i;
+  document.querySelectorAll('.financing-option').forEach((el, j) => {
+    el.classList.toggle('selected', i === j);
+  });
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function processPay() {
+  if (!currentProduct) return;
+  const opts = getInstallments(currentProduct.price);
+  const selected = opts[selectedInstallment];
+  const btn = document.getElementById('btn-pay');
+  btn.textContent = 'Procesando...';
+  btn.disabled = true;
+
+  // Use Stripe Payment Link directly
+  const url = currentProduct.stanLink;
+
+  setTimeout(() => {
+    window.open(url, '_blank');
+    closeModal();
+    btn.textContent = 'Pagar ahora →';
+    btn.disabled = false;
+  }, 800);
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card ${p.id === 0 ? 'skool-card featured' : (p.featured ? 'featured' : '')}">
+      ${p.id === 0 ? '<div class="skool-badge-strip">🎓 Acceso a Comunidad Skool Incluido</div>' : ''}
+      <div class="product-cover" style="background:${p.cover};">
+        <div class="product-cover-pattern"></div>
+        <div class="product-cover-text">
+          ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+          <div class="product-cover-title">${p.title}</div>
+          <div class="product-cover-sub">Hamsa Karina · 2026</div>
+        </div>
+      </div>
+      <div class="product-body">
+        <h3 class="product-title">${p.title}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-includes">
+          ${p.tags.map(t => `<span class="product-tag">${t}</span>`).join('')}
+        </div>
+        <div class="product-footer">
+          <div class="product-price-block">
+            <div class="product-price">$${p.price}</div>
+            <div class="product-installment">o desde $${(p.price/4).toFixed(2)}/cuota</div>
+          </div>
+          <button class="btn-buy ${p.featured ? 'gold-btn' : ''}" onclick="openModal(${p.id})">
+            Comprar →
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFAQ() {
+  const list = document.getElementById('faq-list');
+  list.innerHTML = faqs.map((f, i) => `
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-question">
+        <span>${f.q}</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-answer">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFaq(el) {
+  el.classList.toggle('open');
+}
+
+renderProducts();
+renderFAQ();
+
+// Download page - Stan.store links for delivery
+const downloadLinks = {
+  0:  { title: 'Curso de Marketing Digital', link: 'https://www.skool.com/the-digital-wealth-academy-1240/about?ref=5f998fcfac37474db23550292295f160', isExternal: true },
+  1:  { title: 'Mujer de Alto Valor', link: '/pdfs/Mujer_de_Alto_Valor_2026.pdf' },
+  2:  { title: 'Emprende 2026', link: '/pdfs/Emprende_2026.pdf' },
+  3:  { title: 'Cierres Exitosos Elite', link: '/pdfs/Cierres_Exitosos_Elite_2026.pdf' },
+  4:  { title: 'Invierte por Primera Vez', link: '/pdfs/Invierte_Primera_Vez_2026_COMPLETA.pdf' },
+  5:  { title: 'Ingresos sin Mostrar tu Cara', link: '/pdfs/Ingresos_Sin_Mostrar_Tu_Cara_2026.pdf' },
+  6:  { title: 'Vender sin Vender', link: '/pdfs/Vender_Sin_Vender_2026.pdf' },
+  7:  { title: 'Trabaja desde Casa 2026', link: '/pdfs/Trabaja_Desde_Casa_2026.pdf' },
+  8:  { title: 'Sistema de Contenido con IA', link: '/pdfs/Sistema_Contenido_IA_2026.pdf' },
+  9:  { title: 'Independencia Financiera para Mujeres', link: '/pdfs/Independencia_Financiera_Para_Mujeres_2026.pdf' },
+  10: { title: 'Bienestar y Salud', link: '/pdfs/Bienestar_y_Salud_2026.pdf' },
+  11: { title: 'Energia y Crecimiento Personal', link: '/pdfs/Energia_y_Crecimiento_Personal_2026.pdf' },
+  'bundle': { title: 'Bundle Completo 11 Guias', link: null, isBundle: true },
+};
+
+function showDownloadPage(productId) {
+  const page = document.getElementById('download-page');
+  const cards = document.getElementById('download-cards');
+  
+  // Determine which products to show
+  let toShow = [];
+  if (productId === 'bundle') {
+    toShow = Object.entries(downloadLinks).filter(([k]) => k !== '0' && k !== 'bundle');
+  } else {
+    const item = downloadLinks[productId];
+    if (item) toShow = [[productId, item]];
+  }
+
+  cards.innerHTML = toShow.map(([id, item]) => `
+    <div class="download-card">
+      <div>
+        <p class="download-card-title">${item.title}</p>
+        <p class="download-card-price">✓ Pago confirmado — descarga disponible</p>
+      </div>
+      ${item.isExternal 
+        ? `<a href="${item.link}" target="_blank" class="btn-download">Acceder →</a>`
+        : `<a href="${item.link}" download class="btn-download">↓ Descargar PDF</a>`
+      }
+    </div>
+  `).join('');
+
+  page.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  window.scrollTo(0, 0);
+}
+
+function closeDownloadPage() {
+  document.getElementById('download-page').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Update processPay to show download page after payment
+function processPay() {
+  if (!currentProduct) return;
+  const btn = document.getElementById('btn-pay');
+  btn.textContent = 'Procesando...';
+  btn.disabled = true;
+
+  // Open Stripe in new tab, show download page after
+  const stripeUrl = currentProduct.stanLink + 
+    '?success_url=' + encodeURIComponent(window.location.origin + '?descarga=' + currentProduct.id);
+
+  setTimeout(() => {
+    window.open(currentProduct.stanLink, '_blank');
+    closeModal();
+    btn.textContent = 'Pagar ahora →';
+    btn.disabled = false;
+    // Show download page immediately so user can access after payment
+    showDownloadPage(currentProduct.id);
+  }, 800);
+}
+
+// Check if returning from payment
+window.addEventListener('load', function() {
+  const params = new URLSearchParams(window.location.search);
+  const descarga = params.get('descarga');
+  if (descarga) showDownloadPage(parseInt(descarga));
+});
+
+// Render bundle guide list
+function renderBundle() {
+  const list = document.getElementById('bundle-guides-list');
+  if (!list) return;
+  list.innerHTML = products.filter(p => p.id !== 0).map(p => `
+    <div class="bundle-guide-item">
+      <div class="bundle-guide-dot"></div>
+      <span>${p.title}</span>
+      <span class="bundle-guide-price">$${p.price}</span>
+    </div>
+  `).join('');
+}
+
+function openBundleModal() {
+  const installments = [
+    { label: 'Pago completo', sub: 'Un solo pago hoy', cuotas: 1, perCuota: 300, badge: 'Mejor valor' },
+    { label: '2 cuotas', sub: 'Hoy y en 30 días', cuotas: 2, perCuota: (300/2).toFixed(2), badge: null },
+    { label: '3 cuotas', sub: 'Hoy y 2 pagos más', cuotas: 3, perCuota: (300/3).toFixed(2), badge: null },
+    { label: '4 cuotas', sub: 'Hoy y 3 pagos más', cuotas: 4, perCuota: (300/4).toFixed(2), badge: null },
+  ];
+
+  document.getElementById('modal-product-name').textContent = 'Bundle Completo — 11 Guías';
+  document.getElementById('modal-product-total').textContent = 'Precio bundle: $300 (valor $345)';
+
+  const container = document.getElementById('financing-options');
+  container.innerHTML = installments.map((o, i) => `
+    <div class="financing-option ${i===0?'selected':''}" onclick="selectInstallment(${i})">
+      <div class="financing-option-left">
+        <div class="financing-radio"><div class="financing-radio-dot"></div></div>
+        <div>
+          <div class="financing-option-label">${o.label} ${o.badge ? `<span style="font-size:10px;background:rgba(201,168,76,0.15);color:#A07830;padding:2px 8px;border-radius:10px;margin-left:6px;">${o.badge}</span>` : ''}</div>
+          <div class="financing-option-sub">${o.sub}</div>
+        </div>
+      </div>
+      <div>
+        <div class="financing-price">$${o.perCuota}</div>
+        <div class="financing-price-sub">${o.cuotas > 1 ? 'por cuota' : 'total'}</div>
+      </div>
+    </div>
+  `).join('');
+
+  currentProduct = { title: 'Bundle Completo', price: 300, stanLink: 'https://buy.stripe.com/8x2dRa1xc5iO0gR1f87Zu0j' };
+  selectedInstallment = 0;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+renderBundle();
+
+</script>
+
+<!-- THANK YOU / DOWNLOAD PAGE -->
+<div id="download-page" style="display:none;position:fixed;inset:0;z-index:9999;background:var(--cream);overflow-y:auto;">
+  <div style="max-width:700px;margin:0 auto;padding:60px 24px;">
+    
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:48px;">
+      <div style="width:80px;height:80px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px;color:var(--deep);">✓</div>
+      <h1 style="font-family:Cormorant Garamond,serif;font-size:36px;color:var(--deep);margin:0 0 12px;">¡Gracias por tu compra!</h1>
+      <p style="font-size:15px;color:var(--mid);margin:0;">Tu pago fue procesado exitosamente. Descarga tu guía aquí abajo.</p>
+    </div>
+
+    <!-- Download cards -->
+    <div id="download-cards" style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px;"></div>
+
+    <!-- Note -->
+    <div style="background:var(--beige);border-radius:8px;padding:20px 24px;border-left:4px solid var(--gold);margin-bottom:32px;">
+      <p style="font-size:13px;color:var(--mid);margin:0;line-height:1.7;">
+        <strong style="color:var(--deep);">Importante:</strong> Guarda tu guía en un lugar seguro — una vez que cierres esta página necesitarás el email de confirmación de Stripe para volver a acceder. 
+        ¿Tienes algún problema? Escríbeme a <strong style="color:var(--dark-gold);">@hamsakarina</strong>
+      </p>
+    </div>
+
+    <div style="text-align:center;">
+      <button onclick="closeDownloadPage()" style="background:var(--deep);color:var(--gold);padding:14px 32px;border-radius:4px;border:none;font-size:14px;font-weight:500;cursor:pointer;">
+        ← Volver a la tienda
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
